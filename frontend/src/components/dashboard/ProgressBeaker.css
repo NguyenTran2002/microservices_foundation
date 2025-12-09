@@ -1,0 +1,95 @@
+.progress-beaker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.progress-beaker__svg {
+  display: block;
+}
+
+.progress-beaker__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--lab-text-muted);
+}
+
+.progress-beaker--complete .progress-beaker__label {
+  color: var(--lab-success);
+  font-weight: 600;
+}
+
+/* Liquid animation */
+.progress-beaker__liquid {
+  transition: height 2s ease-in-out, y 2s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* Wave animation */
+.progress-beaker__wave {
+  animation: wave 2s ease-in-out infinite;
+  transition: cy 2s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleX(0.95);
+    opacity: 1;
+  }
+}
+
+/* Bubble animations */
+.progress-beaker__bubble {
+  opacity: 0;
+}
+
+.progress-beaker--complete .progress-beaker__bubble {
+  animation: bubbleRise 2s ease-out infinite;
+}
+
+.progress-beaker__bubble--1 {
+  animation-delay: 0s;
+}
+
+.progress-beaker__bubble--2 {
+  animation-delay: 0.5s;
+}
+
+.progress-beaker__bubble--3 {
+  animation-delay: 1s;
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+}
+
+/* Complete glow effect */
+.progress-beaker--complete .progress-beaker__svg {
+  filter: drop-shadow(0 0 8px var(--lab-success-glow));
+}
+
+/* Size variations */
+.progress-beaker--sm .progress-beaker__label {
+  font-size: 0.625rem;
+}
+
+.progress-beaker--lg .progress-beaker__label {
+  font-size: 0.875rem;
+}

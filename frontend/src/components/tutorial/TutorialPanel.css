@@ -1,0 +1,210 @@
+.tutorial-panel {
+  display: block;
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* Sidebar */
+.tutorial-panel__sidebar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--lab-bg-medium);
+  border-right: 1px solid var(--lab-border);
+  padding: var(--space-lg);
+  overflow-y: auto;
+  z-index: 10;
+}
+
+/* Service Selector */
+.service-selector {
+  margin-bottom: var(--space-xl);
+}
+
+.service-selector__title,
+.step-list__title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lab-text-muted);
+  margin: 0 0 var(--space-sm);
+}
+
+.service-selector__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--lab-text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.service-selector__item:hover:not(:disabled) {
+  background: var(--lab-bg-light);
+  color: var(--lab-text-primary);
+}
+
+.service-selector__item--active {
+  background: rgba(232, 168, 56, 0.1);
+  color: var(--lab-accent);
+}
+
+.service-selector__item--locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.service-selector__number {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lab-bg-dark);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.service-selector__item--active .service-selector__number {
+  background: var(--lab-accent);
+  color: var(--lab-text-inverse);
+}
+
+/* Step List */
+.step-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: var(--space-sm);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--lab-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.step-list__item:hover {
+  background: var(--lab-bg-light);
+  color: var(--lab-text-secondary);
+}
+
+.step-list__item--active {
+  background: var(--lab-bg-light);
+  color: var(--lab-text-primary);
+}
+
+.step-list__item--completed {
+  color: var(--lab-success);
+}
+
+.step-list__indicator {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lab-bg-dark);
+  border-radius: 50%;
+  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.step-list__item--active .step-list__indicator {
+  background: var(--lab-accent);
+  color: var(--lab-text-inverse);
+}
+
+.step-list__item--completed .step-list__indicator {
+  background: var(--lab-success);
+  color: white;
+}
+
+.step-list__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Content */
+.tutorial-panel__content {
+  padding: var(--space-xl);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  margin-left: 280px;
+}
+
+.tutorial-panel__header {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.tutorial-panel__service-badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--lab-bg-light);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--lab-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.tutorial-panel__title {
+  font-size: 2rem;
+  margin: 0 0 var(--space-sm);
+}
+
+.tutorial-panel__subtitle {
+  font-size: 1.125rem;
+  color: var(--lab-text-secondary);
+  margin: 0;
+}
+
+.tutorial-panel__body {
+  margin-bottom: var(--space-2xl);
+}
+
+/* Navigation */
+.tutorial-panel__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--lab-border);
+}
+
+.tutorial-panel__progress {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--lab-text-muted);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .tutorial-panel__sidebar {
+    display: none;
+  }
+
+  .tutorial-panel__content {
+    margin-left: 0;
+    padding: var(--space-md);
+  }
+}

@@ -1,0 +1,156 @@
+.office-table {
+  background: var(--lab-bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--lab-border);
+  overflow: hidden;
+}
+
+.office-table__header {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--lab-border);
+  background: var(--lab-bg-elevated);
+}
+
+.office-table__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lab-text-primary);
+  margin: 0;
+}
+
+.office-table__subtitle {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--lab-text-secondary);
+}
+
+.office-table__scroll {
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.office-table--compact .office-table__scroll {
+  max-height: 250px;
+}
+
+.office-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.office-table__th {
+  position: sticky;
+  top: 0;
+  background: var(--lab-primary);
+  color: var(--lab-text-primary);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--lab-primary-dark);
+  z-index: 1;
+}
+
+.office-table__th--clickable {
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.office-table__th--clickable:hover {
+  background: var(--lab-primary-light);
+  color: var(--lab-accent-light);
+}
+
+.office-table__th--selected {
+  background: var(--lab-accent) !important;
+  color: var(--lab-text-inverse) !important;
+}
+
+.office-table__select-hint {
+  margin-left: var(--space-xs);
+  font-size: 0.65rem;
+}
+
+.office-table__tr {
+  transition: background var(--transition-fast);
+}
+
+.office-table__tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.office-table__tr:hover {
+  background: rgba(232, 168, 56, 0.08);
+}
+
+.office-table__td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--lab-border);
+  color: var(--lab-text-secondary);
+  white-space: nowrap;
+}
+
+.office-table__td--name {
+  color: var(--lab-text-primary);
+  font-weight: 500;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.office-table__td--number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.office-table__td--selected {
+  background: rgba(232, 168, 56, 0.15);
+  color: var(--lab-accent-light);
+  font-weight: 600;
+}
+
+.office-table__td--bool {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* Compact mode for preview contexts */
+.office-table--compact .office-table__table {
+  font-size: 0.7rem;
+}
+
+.office-table--compact .office-table__th,
+.office-table--compact .office-table__td {
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.office-table--compact .office-table__td--name {
+  max-width: 140px;
+}
+
+/* Toggle button for expand/collapse */
+.office-table__toggle {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--lab-bg-elevated);
+  border: none;
+  border-top: 1px solid var(--lab-border);
+  color: var(--lab-accent);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.office-table__toggle:hover {
+  background: var(--lab-primary);
+  color: var(--lab-accent-light);
+}

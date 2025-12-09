@@ -1,0 +1,20 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8900:3000"
+
+  stats-basic:
+    build: ./services/stats-basic
+    ports:
+      - "8901:8000"
+
+  stats-spread:
+    build: ./services/stats-spread
+    ports:
+      - "8902:8000"
+
+  stats-analysis:
+    build: ./services/stats-analysis
+    ports:
+      - "8903:8000"

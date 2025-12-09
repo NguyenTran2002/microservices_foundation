@@ -1,0 +1,1 @@
+export { TestingLab } from './TestingLab';
